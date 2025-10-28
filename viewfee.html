@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View Fee</title>
+    <style>
+      .student-button {
+        background-color: #4caf50;
+        /* Green background */
+        border: none;
+        /* Remove borders */
+        color: white;
+        /* White text */
+        padding: 15px 32px;
+        /* Some padding */
+        text-align: center;
+        /* Centered text */
+        text-decoration: none;
+        /* Remove underline */
+        display: inline-block;
+        /* Make the container inline */
+        font-size: 16px;
+        /* Increase font size */
+        margin: 5px 4px;
+        /* Some margin */
+        cursor: pointer;
+        /* Pointer/hand icon */
+        border-radius: 12px;
+        /* Rounded corners */
+        transition: background-color 0.3s;
+        /* Smooth transition */
+      }
+
+      .student-button:hover {
+        background-color: #45a049;
+        /* Darker green on hover */
+      }
+
+      .button2edit {
+        background-color: #04aa6d;
+        border: none;
+        color: white;
+        padding: 5px 5px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+
+        font-size: 15px;
+      }
+
+      .button2delete {
+        background-color: #ef0909;
+        border: none;
+        color: white;
+        padding: 5px 5px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+
+        font-size: 15px;
+      }
+
+      .button2viewfee {
+        background-color: #9b7be6;
+        border: none;
+        color: white;
+        padding: 5px 5px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+
+        font-size: 15px;
+      }
+
+      .button2idcard {
+        background-color: #cee455;
+        border: none;
+        color: white;
+        padding: 5px 5px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        background-color: black;
+
+        font-size: 15px;
+      }
+
+      .button2libcard {
+        background-color: #ebff15;
+        border: none;
+        color: white;
+        padding: 5px 5px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        color: black;
+        font-size: 15px;
+        margin-top: 5px;
+      }
+
+      #customers {
+        font-family: Arial, Helvetica, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      #customers td,
+      #customers th {
+        border: 1px solid #ddd;
+        padding: 8px;
+      }
+
+      #customers tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+
+      #customers tr:hover {
+        background-color: #ddd;
+      }
+
+      #customers th {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        text-align: left;
+        background-color: #04aa6d;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="student-button" onclick="payfeepage()">Pay Fee</button>
+
+    <table id="customers">
+      <tr>
+        <th>Name</th>
+        <th>Course Fee</th>
+        <th>Paid Fee</th>
+        <th>Due Fee</th>
+        <th>Payment Date</th>
+      </tr>
+      <tbody id="tablebody"></tbody>
+    </table>
+    <script>
+      
+      const url = new URL(window.location.href);
+
+      const id = url.searchParams.get("id");
+      // let authentication = JSON.parse(localStorage.getItem("auth")) || [];
+      //   authentication[0].loggedIn = 1;
+      //   localStorage.setItem("auth",JSON.stringify(authentication));
+     
+      let studentdetailarray =
+        JSON.parse(localStorage.getItem("studentdetailarray")) || [];
+
+      let newstorage = JSON.parse(localStorage.getItem("studentFee")) || [];
+
+      let stdname = studentdetailarray[id].studentname;
+      let coursefee = studentdetailarray[id].studentcoursefee;
+      let feepaid = studentdetailarray[id].studentpaidfee;
+      let duefee = studentdetailarray[id].studentduefee;
+      let paymentdate = studentdetailarray[id].studentpaymentdate;
+
+      let tablebody = document.getElementById("tablebody");
+      tablebody.innerHTML = "";
+
+      let total_paid = 0;
+      newstorage.forEach((element, index) => {
+        if (id == element.student_id) {
+          total_paid = parseInt(total_paid) + parseInt(element.amount);
+          let row = `<tr>
+               <td>${stdname}</td>
+                <td>${coursefee}</td>
+                <td>${element.amount}</td>
+                <td>${coursefee - total_paid}</td>
+                <td>${element.paymentDate}</td>
+            </tr>`;
+          tablebody.innerHTML += row;
+        }
+      });
+      function payfeepage() {
+        // https://example.com/page?name=JohnDoe&age=25
+
+        // https://example.com/page#section1?name=JohnDoe&age=25
+        window.location.href = "payfee.html?id=" + id;
+      }
+    </script>
+     
+     
+    
+
+  </body>
+</html>

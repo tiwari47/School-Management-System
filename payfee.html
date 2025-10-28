@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>HTML Login Form</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main">
+      <h1>PAY FEE</h1>
+      <form action="">
+        <label>Course Fee</label>
+        <input type="number" id="coursefee"/>
+        <label>Due Fee</label>
+        <input type="number" id="duefee"/>
+        <label>Amount</label>  
+        <input type="number" id="amount"/>
+
+        <div class="wrap">
+          <button type="submit" onclick="payment()">Pay</button>
+        </div>
+      </form>
+    </div>
+
+    <script> 
+      let url = new URL(window.location.href);
+      // Extract the ID parameter from the URL
+      let id = url.searchParams.get("id");
+      let studentdetailarray =
+        JSON.parse(localStorage.getItem("studentdetailarray")) || [];
+      document.getElementById("duefee").value =
+        Number(studentdetailarray[id].studentcoursefee) -
+        Number(studentdetailarray[id].studentpaidfee);
+      document.getElementById("coursefee").value =
+        studentdetailarray[id].studentcoursefee;
+
+      function payment() {
+        event.preventDefault();
+        let amountpaid = document.getElementById("amount").value;
+        if (
+          Number(amountpaid) >
+            Number(studentdetailarray[id].studentcoursefee) -
+              Number(studentdetailarray[id].studentpaidfee) ||
+          amountpaid > Number(studentdetailarray[id].studentcoursefee)
+        ) {
+          alert("Please enter valid course fee");
+          amountpaid = " ";
+        } else {
+          let studentFee = JSON.parse(localStorage.getItem("studentFee")) || [];
+
+          let time = new Date();
+          var date = time.getDate();
+          var month = time.getMonth() + 1;
+          var year = time.getFullYear();
+          let fulldate = date + "/" + month + "/" + year;
+
+          studentFee.push({
+            amount: amountpaid,
+            student_id: id,
+            paymentDate: fulldate,
+          });
+          localStorage.setItem("studentFee", JSON.stringify(studentFee));
+          window.location.href = "studentdetailpage.html";
+          alert("payment done successfully");
+        }
+      }
+    </script>
+  </body>
+</html>

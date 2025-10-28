@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EDIT Registration Form</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .main {
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        width: 300px;
+      }
+
+      .main h2 {
+        color: #4caf50;
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #555;
+        font-weight: bold;
+      }
+
+      .input,
+      select {
+        width: 100%;
+        margin-bottom: 15px;
+        padding: 10px;
+        box-sizing: border-box;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+
+      button[type="submit"] {
+        padding: 15px;
+        border-radius: 10px;
+        border: none;
+        background-color: #4caf50;
+        color: white;
+        cursor: pointer;
+        width: 100%;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="main">
+      <h2>Student Detail</h2>
+      <form action="">
+        <label>Name:</label>
+        <input class="input" type="text" id="name" />
+
+        <label for="email">Email:</label>
+        <input class="input" type="email" id="email" />
+
+        <label for="password">Password:</label>
+        <input class="input" type="password" id="password" />
+
+        <label>Contact:</label>
+        <input class="input" type="number" id="contact" />
+
+        <label>Gender:</label>
+
+        <input type="text" class="input" id="gender" />
+        <label id="errorforgender"></label>
+
+        <label>Class</label>
+        <input type="text" class="input" id="class" />
+
+        <label>Course Fee</label>
+        <input class="input" type="text" id="coursefee" />
+
+        <label>PaidFee:</label>
+        <input type="text" class="input" id="paidfee" />
+
+        <label>Enter Key:</label>
+
+        <button type="click" onclick="updatedvalue()">Submit</button>
+      </form>
+    </div>
+  </body>
+  <script>
+  
+    // Get the current URL
+    const url = new URL(window.location.href);
+    // Extract the ID parameter from the URL
+    const id = url.searchParams.get("id");
+    // Log the ID to the console
+    console.log(id);
+
+
+    let editstudent =
+    JSON.parse(localStorage.getItem("studentdetailarray")) || [];
+    let studentDetail = editstudent.at(id);
+    //console.log(studentDetail);
+
+    document.getElementById("name").value = studentDetail.studentname;
+    document.getElementById("email").value = studentDetail.studentemail;
+    document.getElementById("contact").value = studentDetail.studentcontact;
+    document.getElementById("gender").value = studentDetail.studentgender;
+    document.getElementById("class").value = studentDetail.studentclass;
+    document.getElementById("coursefee").value = studentDetail.studentcoursefee;
+    document.getElementById("paidfee").value = studentDetail.stundentpaidfee;
+    document.getElementById("password").value = studentDetail.stundentpassword;
+    function updatedvalue() {
+      event.preventDefault();
+
+      editstudent.forEach((element, index, key) => {
+        if (id == index) {
+          console.log("isme update karna ha");
+          editstudent[index].studentname =
+            document.getElementById("name").value;
+          editstudent[index].studentemail =
+            document.getElementById("email").value;
+          editstudent[index].studentcontact =
+            document.getElementById("contact").value;
+          editstudent[index].studentgender =
+            document.getElementById("gender").value;
+          editstudent[index].studentclass =
+            document.getElementById("class").value;
+          editstudent[index].studentcoursefee =
+            document.getElementById("coursefee").value;
+          editstudent[index].stundentpaidfee =
+            document.getElementById("paidfee").value;
+          editstudent[index].stundentpassword =
+            document.getElementById("password").value;
+          localStorage.setItem(
+            "studentdetailarray",
+            JSON.stringify(editstudent)
+          );
+          window.location.href = "studentdetailpage.html";
+        } else {
+          console.log("nahi karna ha");
+        }
+      });
+
+      
+     
+    }
+  </script>
+</html>

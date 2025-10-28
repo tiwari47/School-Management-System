@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>HTML Login Form</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main">
+      <h1>LOGIN FORM</h1>
+      <h3>Enter your login credentials</h3>
+      <form action="">
+        <label for="first"> Username: </label>
+        <input
+          type="text"
+          id="first"
+          name="first"
+          placeholder="Enter your Username"
+          required
+        />
+         
+        <label for="password"> Password: </label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your Password"
+          required
+        />
+        <h1 id="errormessage"></h1>
+        <div class="wrap">
+          <button onclick="Dologin()" type="button" id="sumbmitbtn">
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+    <script>
+      const userid = "developer";
+      const userpassword = "password";
+
+      function Dologin() {
+        let username = document.getElementById("first").value;
+        let password = document.getElementById("password").value;
+        let errormessage = document.getElementById("errormessage");
+        if (userid == username && userpassword == password) {
+          sessionStorage.setItem("auth","1");
+          window.location.href = "studentdetailpage.html";
+        } else {
+          errormessage.innerText = "Please enter Valid value";
+          errormessage.style.backgroundColor = "black";
+          errormessage.style.color = "red";
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Registration Form</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+        
+      .main {
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        width: 300px;
+      }
+
+      .main h2 {
+        color: #4caf50;
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #555;
+        font-weight: bold;
+      }
+
+      .input,
+      select {
+        width: 100%;
+        margin-bottom: 15px;
+        padding: 10px;
+        box-sizing: border-box;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+
+      button[type="submit"] {
+        padding: 15px;
+        border-radius: 10px;
+        border: none;
+        background-color: #4caf50;
+        color: white;
+        cursor: pointer;
+        width: 100%;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <div class="main">
+      <h2>Student Detail</h2>
+      <form action="">
+        <label>Name:</label>
+        <input class="input" type="text" id="name" />
+        <label id="errorforname"></label>
+        <label for="email">Email:</label>
+        <input class="input" type="email" id="email" />
+        <label id="errorforemail"></label>
+        <label>Contact:</label>
+        <input class="input" type="number" id="contact" />
+        <label id="errorforcontact"></label>
+        <label>Gender:</label>
+        <input type="text" class="input" id="gender" />
+        <label id="errorforgender"></label>
+        <label>Class</label>
+        <input type="text" class="input" id="class" />
+        <label id="errorforclass"></label>
+        <label>Course Fee</label>
+        <input class="input" type="text" id="coursefee" />
+        <label id="errorforcoursefee"></label>
+        <button type="submit" onclick="studentdetail()">Submit</button>
+      </form>
+    </div>
+    <script>
+   
+        let validcounter = 0;
+        function studentdetail() {
+        event.preventDefault();
+        let errorforcontact = document.getElementById("errorforcontact");
+        let errorforname = document.getElementById("errorforname");
+        let errorforphone = document.getElementById("errorforphone");
+        let errorforcoursefee = document.getElementById("errorforcoursefee");
+        let errorforemail = document.getElementById("errorforemail");        
+        let errorforgender = document.getElementById("errorforgender");
+        let errorforclass = document.getElementById("errorforclass");
+        errorforcontact.innerText = "";
+        errorforcoursefee.innerText = "";
+        errorforemail.innerText = "";
+        errorforgender.innerText = "";
+        errorforname.innerText = "";
+        errorforclass.innerText = "";
+        let name = document.getElementById("name").value;
+        if (name == "") {
+          errorforname.innerText = "please enter the name";
+          errorforname.style.color = "red";
+        } else {
+          checkname(name);
+        }
+        let email = document.getElementById("email").value;
+        if (email == "") {
+          errorforemail.innerText = "please enter email";
+          errorforemail.style.color = "red";
+        } else {
+          checkemail(email);
+        }
+
+      
+
+        let contact = document.getElementById("contact").value;
+        if (contact == "") {
+          errorforcontact.innerText = "please enter contact number ";
+          errorforcontact.style.color = "red";
+        } else {
+          checkcontact(contact);
+        }
+        let gender = document.getElementById("gender").value;
+        if (gender == "") {
+          errorforgender.innerText = "please enter gender";
+          errorforgender.style.color = "red";
+        } else {
+          checkgender(gender);
+        }
+        let coursefee = document.getElementById("coursefee").value;
+        if (coursefee == "") {
+          errorforcoursefee.innerText = "please enter  course fee";
+          errorforcoursefee.style.color = "red";
+        } else {
+          checkcoursefee(coursefee);
+        }
+        let studentclass = document.getElementById("class").value;
+        if (studentclass == "") {
+          errorforclass.innerText = "please enter your class";
+          errorforclass.style.color = "red";
+        } else {
+          checkclass(studentclass);
+        }
+       
+        studentvalidate(name, email, gender, contact, studentclass, coursefee);
+      }
+
+      function checkname(val) {
+        if (val.length < 2) {
+          errorforname.innerText = "please enter valid name";
+          errorforname.style.color = "red";
+          errorcounter++;
+       
+        } else {
+          validcounter++;  
+        }
+      }
+
+      function checkemail(val) {
+        if (val < 2) {
+          errorforemail.innerText = "please enter valid name";
+          errorforemail.style.color = "red";
+          errorcounter++;
+         
+        } else {
+          validcounter++;
+        
+        }
+      }
+      function checkcontact(val) {
+        if (val.length < 10) {
+          errorforcontact.innerText = "please enter valid contact";
+          errorforcontact.style.color = "red";
+        
+          errorcounter++;
+        } else {
+          validcounter++;
+        
+        }
+      }
+      function checkgender(val) {
+        if (val.toLowerCase() == "male" || "female") {
+        
+          validcounter++;
+        } else {
+          errorforgender.innerText = "please enter the valid gender ";
+          errorforgender.style.color = "red";
+          
+          errorcounter++;
+        }
+      }
+      function checkcoursefee(val) {
+        if (val < 100) {
+          errorforcoursefee.innerText = "please enter valid coursefee";
+          errorforcoursefee.style.color = "red";
+         
+          errorcounter++;
+        } else {
+          validcounter++;
+         
+        }
+      }
+
+      function checkclass(val) {
+        if (val < 0) {
+          errorforclass.innerText = "please enter valid class";
+          errorforclass.style.color = "red";
+         
+
+          errorcounter++;
+        } else {
+          validcounter++;
+         
+        }
+      }
+     
+      function studentvalidate(
+        sname,
+        semail,
+        sgender,
+        scontact,
+        sclass,
+        scoursefee
+      ) {
+        if (validcounter > 5) {
+          let flag = 0;
+          let student =
+            JSON.parse(localStorage.getItem("studentdetailarray")) || [];
+          for (let i = 0; i < student.length; i++) {
+            if (student[i].studentcontact == scontact) {
+              flag = 1;
+              alert("User already exist");
+              window.location.href = "nextloginform.html";
+            }
+          }
+
+          if (flag != 1) {
+            student.push({
+              studentname: sname.toUpperCase(),
+              studentemail: semail,
+              studentgender: sgender.toUpperCase(),
+              studentcontact: scontact,
+              studentclass: sclass,
+              studentcoursefee: scoursefee,
+              studentpaidfee: 0,
+              studentpaymentdate: " ",
+              studentduefee: " ",
+            });
+            localStorage.setItem("studentdetailarray", JSON.stringify(student));
+            window.location.href = "studentdetailpage.html";
+            
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

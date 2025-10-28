@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Student Page</title>
+
+    <style>
+      .student-button {
+        background-color: #4caf50;
+        /* Green background */
+        border: none;
+        /* Remove borders */
+        color: white;
+        /* White text */
+        padding: 15px 32px;
+        /* Some padding */
+        text-align: center;
+        /* Centered text */
+        text-decoration: none;
+        /* Remove underline */
+        display: inline-block;
+        /* Make the container inline */
+        font-size: 16px;
+        /* Increase font size */
+        margin: 5px 4px;
+        /* Some margin */
+        cursor: pointer;
+        /* Pointer/hand icon */
+        border-radius: 12px;
+        /* Rounded corners */
+        transition: background-color 0.3s;
+        /* Smooth transition */
+      }
+
+      .student-button:hover {
+        background-color: #45a049;
+        /* Darker green on hover */
+      }
+
+      .button2edit {
+        background-color: #04aa6d;
+        border: none;
+        color: white;
+        padding: 5px 5px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+
+        font-size: 15px;
+      }
+
+      .button2delete {
+        background-color: #ef0909;
+        border: none;
+        color: white;
+        padding: 5px 5px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+
+        font-size: 15px;
+      }
+
+      .button2viewfee {
+        background-color: #9b7be6;
+        border: none;
+        color: white;
+        padding: 5px 5px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+
+        font-size: 15px;
+      }
+
+      .button2idcard {
+        background-color: #cee455;
+        border: none;
+        color: white;
+        padding: 5px 5px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        background-color: black;
+
+        font-size: 15px;
+      }
+
+      .button2libcard {
+        background-color: #ebff15;
+        border: none;
+        color: white;
+        padding: 5px 5px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        color: black;
+        font-size: 15px;
+        margin-top: 5px;
+      }
+
+      #customers {
+        font-family: Arial, Helvetica, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      #customers td,
+      #customers th {
+        border: 1px solid #ddd;
+        padding: 8px;
+      }
+
+      #customers tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+
+      #customers tr:hover {
+        background-color: #ddd;
+      }
+
+      #customers th {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        text-align: left;
+        background-color: #04aa6d;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <button
+      class="student-button"
+      onclick="window.location.href='addstudent.html'"
+    >
+      Add Student
+    </button>
+
+    <table id="customers">
+      <tr>
+        <th>Serial Number</th>
+        <th>Name</th>
+        <th>Phone Number</th>
+        <th>Email ID</th>
+        <th>Photo</th>
+        <th>Class</th>
+        <th>Gender</th>
+        <th>Course Fee</th>
+        <th>Paid Fee</th>
+        <th>Due Fee</th>
+        <th>paymentDate</th>
+        <th>Change</th>
+      </tr>
+      <tbody id="tablebody"></tbody>
+    </table>
+
+    <script>
+      console.log("page reload kr rha hai");
+      let data = sessionStorage.getItem("auth");
+      console.log(data);
+     if(data == 1){
+      createtable();
+
+     }else{
+         window.location.href = "index.html";
+     }
+      function createtable() {
+        let tablebody = document.getElementById("tablebody");
+        let student =
+      JSON.parse(localStorage.getItem("studentdetailarray")) || [];
+        let studentfee = JSON.parse(localStorage.getItem("studentFee")) || [];
+        for (let i = 0; i < studentfee.length; i++) {
+          var std = 0;
+          for (let j = 0; j < studentfee.length; j++) {
+            if (studentfee[i].student_id == j) {
+              std = studentfee.filter((value) => value.student_id == j);
+              let amountsum = 0;
+              for (let i = 0; i < std.length; i++) {
+                amountsum = amountsum + Number(std[i].amount);
+              }
+              student[j].studentpaidfee = amountsum;
+              student[j].studentpaymentdate = studentfee[i].paymentDate;
+              localStorage.setItem(
+                "studentdetailarray",
+                JSON.stringify(student)
+              );
+              break;
+            }
+          }
+        }
+
+        tablebody.innerHTML = "";
+        student.forEach((element, index) => {
+          let row = `<tr>
+               <td>${index + 1}</td>
+               <td>${element.studentname}</td>
+                <td>${element.studentcontact}</td>
+                <td>${element.studentemail}</td>
+                <td>Photo</td>
+                <td>${element.studentclass}</td> 
+                <td>${element.studentgender}</td>
+                <td>${element.studentcoursefee}</td>
+                <td>${element.studentpaidfee}</td>
+                <td>${element.studentcoursefee - element.studentpaidfee}</td>
+                <td>${element.studentpaymentdate}</td>
+                     <td>
+                <button class="button2delete" onclick = "editdata(${index})" >Edit</button>
+                <button class="button2delete" onclick= "removedata(${index})" >Delete</button>
+                <button class="button2viewfee" onclick = "viewfee(${index})">View Fee</button>
+                <button class="button2idcard" onclick= "generateid(${index})" >Generate ID Card</button>
+                <button class="button2libcard" onclick = "generatelibrarycard(${index})">Generate Lib Card</button>
+
+            </td>
+
+            </tr>`;
+          tablebody.innerHTML += row;
+        });
+      }
+      function removedata(index) {
+        // Display a confirm dialog
+        let userResponse = confirm("Are you sure you want to proceed?");
+        // Check the user's response
+        if (userResponse) {
+          // User clicked "OK"
+
+          let studentdetail = JSON.parse(
+            localStorage.getItem("studentdetailarray")
+          );
+
+          let studentfeedetail =
+            JSON.parse(localStorage.getItem("studentFee")) || [];
+
+          for (let i = studentfeedetail.length - 1; i >= 0; i--) {
+            if (studentfeedetail[i].student_id == index) {
+              studentfeedetail.splice(i, 1);
+            }
+          }
+          localStorage.setItem("studentFee", JSON.stringify(studentfeedetail));
+          studentdetail.splice(index, 1);
+          localStorage.setItem(
+            "studentdetailarray",
+            JSON.stringify(studentdetail)
+          );
+          createtable();
+        } else {
+          console.log("user clicked cancel");
+        }
+      }
+
+      function editdata(index) {
+        window.location.href = "editstudent.html?id=" + index;
+      }
+      function viewfee(index) {
+        window.location.href = "viewfee.html?id=" + index;
+      }
+      function generateid(index) {
+        window.location.href = "generateid.html?id=" + index;
+      }
+      function generatelibrarycard(index) {
+        window.location.href = "librarycard.html?id=" + index;
+      }
+    </script>
+  </body>
+</html>
